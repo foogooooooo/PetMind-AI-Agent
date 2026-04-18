@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+
+# mkcert 本地证书（含私钥，不可提交）
+.cert/
+localhost+*.pem
+localhost+*-key.pem
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+.vite/

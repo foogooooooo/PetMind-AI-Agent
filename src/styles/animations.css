@@ -1,0 +1,119 @@
+/**
+ * animations.css — PetMind 动画库
+ * 来源：DESIGN_SPEC.md 全文（所有 @keyframes 严格照搬规范）
+ * R-05 约束：所有动画必须使用 transform / opacity，禁止触发 Layout 或 Paint
+ */
+
+/* ── 取景框 vf_ready 脉冲动画（DESIGN_SPEC §2.1）── */
+@keyframes vf-ready-pulse {
+  0%, 100% { box-shadow: var(--glow-vf-ready); }
+  50%       { box-shadow: var(--glow-vf-ready-strong); }
+}
+
+/* ── 快门按钮 active 脉冲（§2.1）── */
+@keyframes shutter-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.70); }
+  50%       { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.00); }
+}
+
+/* ── 快门按下：白色全屏闪光（§2.1）── */
+@keyframes shutter-flash {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }   /* 白色峰值：此刻执行 captureFrame() */
+  100% { opacity: 0; }
+}
+
+/* ── 气泡弹出（标准，§2.2）── */
+@keyframes bubble-in {
+  0%   { opacity: 0; transform: scale(0.5) translateY(8px); }
+  70%  { opacity: 1; transform: scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── 气泡弹出（神锐评，§2.2）── */
+@keyframes roast-bubble-in {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-5deg); }
+  60%  { opacity: 1; transform: scale(1.08) rotate(1.5deg); }
+  80%  { transform: scale(0.97) rotate(-0.5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ── 震屏（神锐评，§2.2）── */
+@keyframes screen-shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-3px); }
+  75%       { transform: translateX(3px); }
+}
+
+/* ── 气泡退出（§2.2）── */
+@keyframes bubble-out {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+/* ── 底部弹层进场（§2.4）── */
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── Toast 进场（§2.5）── */
+@keyframes toast-in {
+  from { transform: translateY(-110%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── Toast 退场（§2.5）── */
+@keyframes toast-out {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-110%); }
+}
+
+/* ── 仪式 Phase 1：暗房显影（§2.6）── */
+@keyframes develop-reveal {
+  0%   { clip-path: inset(48% 38% 48% 38% round 6px); }
+  100% { clip-path: inset(0% 0% 0% 0% round 0px); }
+}
+
+/* ── 仪式 Phase 2：激光扫描线向下（§2.6）── */
+@keyframes scan-down {
+  0%   { transform: translateY(-44px); }
+  100% { transform: translateY(calc(100vh + 44px)); }
+}
+
+/* ── 仪式 Phase 2：激光扫描线向上（§2.6）── */
+@keyframes scan-up {
+  0%   { transform: translateY(calc(100vh + 44px)); }
+  100% { transform: translateY(-44px); }
+}
+
+/* ── 仪式 Phase 3：脉冲加载点（§2.6）── */
+@keyframes dot-pulse {
+  0%, 80%, 100% { transform: scale(0.55); opacity: 0.35; }
+  40%            { transform: scale(1.00); opacity: 1.00; }
+}
+
+/* ── 底部操作栏滑入（§2.7）── */
+@keyframes bar-slide-in {
+  from { transform: translateY(80px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── QualityWarningBanner 进场（§2.5）── */
+@keyframes banner-in {
+  from { transform: translateY(-44px); }
+  to   { transform: translateY(0); }
+}
+
+/* ── 闪光遮罩 ── */
+@keyframes flash-overlay {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── 仪式暗色蒙层淡入 ── */
+@keyframes ritual-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

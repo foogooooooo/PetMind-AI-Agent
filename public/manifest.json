@@ -1,0 +1,17 @@
+{
+  "name": "PetMind · 宠物灵魂摄影师",
+  "short_name": "PetMind",
+  "description": "按下快门，AI 读懂 TA 此刻的内心",
+  "theme_color": "#5E4AE3",
+  "background_color": "#0A0A1A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "id": "/",
+  "categories": ["photography", "entertainment", "lifestyle"],
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "related_applications": []
+}

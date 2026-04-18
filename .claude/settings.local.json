@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(ls \"D:\\\\桌面文件\\\\CLAUDE PROJECT\\\\src\\\\components\"\" 2>/dev/null || echo \"listing failed \")",
+      "Bash(winget upgrade:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(mkcert:*)",
+      "Bash(find D:\\\\桌面文件\\\\CLAUDE PROJECT\\\\dist:*)",
+      "Bash(curl:*)",
+      "Bash(cd \"D:/桌面文件/CLAUDE PROJECT\" && npm run deploy 2>&1)",
+      "Bash(head:*)",
+      "Bash(cd \"D:/桌面文件/CLAUDE PROJECT\" && npm run build 2>&1)",
+      "Bash(coscli ls:*)"
+    ]
+  }
+}
